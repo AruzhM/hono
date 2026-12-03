@@ -40,6 +40,111 @@ const scentNames = [
 ];
 
 const scentDetails = {
+        "Black Coral and Moss": {
+        categories: ["Древесные", "Свежие"],
+        notes: ""
+    },
+
+    "Blue Spruce": {
+        categories: ["Древесные", "Свежие"],
+        notes: ""
+    },
+
+    "Bohemian Rose": {
+        categories: ["Цветочные"],
+        notes: ""
+    },
+
+    "Caribbean Teakwood": {
+        categories: ["Древесные"],
+        notes: ""
+    },
+
+    "Chocolate Fudge": {
+        categories: ["Гурмэ"],
+        notes: ""
+    },
+
+    "Cinnamon Stick": {
+        categories: ["Гурмэ"],
+        notes: ""
+    },
+
+    "Citrus Sunshine": {
+        categories: ["Цитрусовые", "Свежие"],
+        notes: ""
+    },
+
+    "Coconut Lime Verbena": {
+        categories: ["Цитрусовые", "Фруктовые"],
+        notes: ""
+    },
+
+    "Iced Gingersnap": {
+        categories: ["Гурмэ"],
+        notes: ""
+    },
+
+    "Leather": {
+        categories: ["Древесные"],
+        notes: ""
+    },
+
+    "Lily of the Valley": {
+        categories: ["Цветочные"],
+        notes: ""
+    },
+
+    "Love Spell": {
+        categories: ["Фруктовые", "Цветочные"],
+        notes: ""
+    },
+
+    "Mint White Chocolate Ganache": {
+        categories: ["Гурмэ"],
+        notes: ""
+    },
+
+    "Orange Creamsicle": {
+        categories: ["Гурмэ", "Цитрусовые", "Фруктовые"],
+        notes: ""
+    },
+
+    "Patchouli": {
+        categories: ["Древесные", "Травяные"],
+        notes: ""
+    },
+
+    "Pink Sugar Crystals": {
+        categories: ["Гурмэ", "Фруктовые"],
+        notes: ""
+    },
+
+    "Pink Watermelon Lemonade": {
+        categories: ["Фруктовые", "Цитрусовые"],
+        notes: ""
+    },
+
+    "Seaside Plumeria": {
+        categories: ["Цветочные", "Свежие"],
+        notes: ""
+    },
+
+    "Tomato Leaf": {
+        categories: ["Свежие", "Травяные"],
+        notes: ""
+    },
+
+    "Tulip Fields": {
+        categories: ["Цветочные"],
+        notes: ""
+    },
+
+    "Wild Honeysuckle": {
+        categories: ["Цветочные"],
+        notes: ""
+    },
+    
     "Almond Macaron": {
     categories: ["Гурмэ"],
     notes: "Корица, мускатный орех, лимонная цедра, амаретто, миндаль, ваниль, сахар."
