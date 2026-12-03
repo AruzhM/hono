@@ -40,7 +40,7 @@
             aria-expanded="false">
             <span></span>
             <span></span>
-            span></span>
+            <span></span>
         </button>
 
     </header>
@@ -287,32 +287,65 @@
                 Расскажите немного о вашем бизнесе.
             </p>
 
-            <form id="partnerForm">
+            <form id="partnerForm" novalidate>
 
-                <input type="text" id="companyName"
-                       placeholder="Название компании"
-                       aria-label="Название компании" required>
+    <div class="form-group">
+        <label for="companyName">Название компании *</label>
 
-                <input type="text" id="contactName"
-                       placeholder="Ваше имя"
-                       aria-label="Ваше имя" required>
+        <input type="text" id="companyName"
+               placeholder="Название вашего бизнеса"
+               aria-describedby="companyError"
+               required>
 
-                <input type="tel" id="contactPhone"
-                       placeholder="Номер телефона"
-                       aria-label="Номер телефона" required>
+        <small class="form-error" id="companyError"></small>
+        </div>
 
-                <textarea id="partnerComment"
-                          placeholder="Комментарий к заказу"
-                          aria-label="Комментарий к заказу"
-                          rows="4"></textarea>
+        <div class="form-group">
+        <label for="contactName">Ваше имя *</label>
 
-                <button type="submit" class="partner-button">
-                    Отправить заявку в WhatsApp →
-                </button>
+        <input type="text" id="contactName"
+               placeholder="Как к вам обращаться?"
+               autocomplete="name"
+               aria-describedby="nameError"
+               required>
 
-                <p id="partnerResult" aria-live="polite"></p>
+        <small class="form-error" id="nameError"></small>
+    </div>
 
-            </form>
+    <div class="form-group">
+        <label for="contactPhone">Номер телефона *</label>
+
+        <input type="tel" id="contactPhone"
+               placeholder="+7 (___) ___-__-__"
+               autocomplete="tel"
+               aria-describedby="phoneError"
+               required>
+
+        <small class="form-error" id="phoneError"></small>
+    </div>
+
+    <div class="form-group">
+        <label for="partnerComment">Комментарий</label>
+
+        <textarea id="partnerComment"
+                  placeholder="Расскажите о ваших пожеланиях..."
+                  rows="4"
+                  maxlength="500"></textarea>
+
+        <span class="character-counter" id="commentCounter">
+            0 / 500
+        </span>
+    </div>
+
+    <p class="form-note">* Обязательные поля</p>
+
+    <button type="submit" class="partner-button">
+        Отправить заявку в WhatsApp →
+    </button>
+
+    <p id="partnerResult" aria-live="polite"></p>
+
+</form>
 
         </section>
 
@@ -328,8 +361,9 @@
 
     </footer>
 
-    <script src="partners.js?v=2"></script>
-    <script src="menu.js"></script>
+<script src="validation.js?v=3"></script>
+<script src="partners.js?v=2"></script>
+<script src="menu.js"></script>
 
 </body>
 </html>
