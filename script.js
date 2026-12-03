@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     const whatsappNumber = "77024891545";
@@ -7,7 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
         wave: {
             name: "Wave",
             description: "Стакан с волнистым краем",
-            price: 1190,
+            prices: {
+                without: 1190,
+                with: 1700
+            },
             image: "assets/images/waves.jpg",
             available: true
         },
@@ -15,7 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
         fluted: {
             name: "Fluted",
             description: "Рифлёный стакан",
-            price: 1050,
+            prices: {
+                without: 1050,
+                with: 1500
+            },
             image: "assets/images/fluted.jpg",
             available: false
         },
@@ -23,11 +28,16 @@ document.addEventListener("DOMContentLoaded", () => {
         square: {
             name: "Square",
             description: "Квадратный стакан",
-            price: 980,
+            prices: {
+                without: 980,
+                with: 1400
+            },
             image: "assets/images/square.jpg",
             available: false
         }
     };
+
+    const packagingAvailable = false;
 
     let selectedModel = "wave";
     let quantity = 1;
@@ -46,8 +56,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const orderBtn = document.getElementById("orderBtn");
     const orderMessage = document.getElementById("orderMessage");
 
+    const packaging = document.getElementById("retailPackaging");
+    const packagingNote = document.getElementById("packagingNote");
+
+    // Форматирование цены
+
     function formatPrice(price) {
         return price.toLocaleString("ru-RU") + " ₸";
+    }
+
+    // Цена выбранной комплектации
+
+    function getUnitPrice() {
+        return products[selectedModel].prices[packaging.value];
+    }
+
+    // Проверка наличия заказа
+
+    function isAvailable() {
+
+        const product = products[selectedModel];
+
+        return product.available &&
+            (packaging.value === "without" || packagingAvailable);
     }
 
     // Обновление информации о товаре
@@ -62,8 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
         modelName.textContent = product.name;
         modelDescription.textContent = product.description;
 
-        unitPrice.textContent = formatPrice(product.price);
-
         stockStatus.textContent = product.available
             ? "В наличии"
             : "Скоро в наличии";
@@ -73,10 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
             !product.available
         );
 
-        orderBtn.textContent = product.available
-            ? "Заказать в WhatsApp →"
-            : "Узнать о поступлении →";
-
         updateTotal();
     }
 
@@ -84,13 +109,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateTotal() {
 
-        const product = products[selectedModel];
+        const price = getUnitPrice();
 
         quantityText.textContent = quantity;
 
+        unitPrice.textContent = formatPrice(price);
+
         totalPrice.textContent = formatPrice(
-            product.price * quantity
+            price * quantity
         );
+
+        packagingNote.hidden =
+            packaging.value !== "with" || packagingAvailable;
+
+        orderBtn.textContent = isAvailable()
+            ? "Заказать в WhatsApp →"
+            : "Узнать о поступлении →";
 
         orderMessage.textContent = "";
     }
@@ -114,6 +148,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateProduct();
             });
         });
+
+    // Выбор упаковки
+
+    packaging.addEventListener("change", updateTotal);
 
     // Увеличение количества
 
@@ -150,33 +188,42 @@ document.addEventListener("DOMContentLoaded", () => {
         const product = products[selectedModel];
 
         if (!scentSelect.value) {
+
             orderMessage.textContent =
                 "Пожалуйста, выберите аромат.";
+
             return;
         }
 
-        const total = product.price * quantity;
+        const price = getUnitPrice();
+        const total = price * quantity;
+        const available = isAvailable();
+
+        const packagingName = packaging.value === "with"
+            ? "Подарочная коробка"
+            : "Без коробки";
 
         const message = [
 
-            product.available
+            available
                 ? "Здравствуйте! Хочу заказать ароматические свечи HONŌ."
-                : "Здравствуйте! Хочу узнать о поступлении свечей HONŌ.",
+                : "Здравствуйте! Хочу узнать о поступлении продукции HONŌ.",
 
             "",
 
             "Модель: " + product.name,
             "Форма: " + product.description,
             "Аромат: " + scentSelect.value,
+            "Упаковка: " + packagingName,
             "Количество: " + quantity + " шт.",
-            "Цена за штуку: " + formatPrice(product.price),
+            "Цена за штуку: " + formatPrice(price),
             "Стоимость: " + formatPrice(total),
 
             "",
 
-            product.available
+            available
                 ? "Подскажите, пожалуйста, наличие, условия оплаты и доставки."
-                : "Подскажите, пожалуйста, когда эта модель появится в наличии."
+                : "Подскажите, пожалуйста, когда выбранная комплектация появится в наличии."
 
         ].join("\n");
 

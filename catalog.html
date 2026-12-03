@@ -95,7 +95,7 @@
                 </span>
 
                 <div class="candle-price" id="unitPrice">
-                    1 190 ₸
+                    1 700 ₸
                 </div>
 
                 <hr>
@@ -111,7 +111,22 @@
                     <option>Smoked Oud</option>
                 </select>
 
-                <label>02 — Количество</label>
+                <label for="retailPackaging">02 — Упаковка</label>
+
+    <select id="retailPackaging">
+        <option value="with" selected>
+        Подарочная коробка — скоро
+        </option>
+    <option value="without">
+        Без коробки
+        </option>
+    </select>
+
+    <p id="packagingNote" class="packaging-note" hidden>
+    Подарочная коробка скоро появится в наличии.
+    </p>
+
+<label>03 — Количество</label>
 
                 <div class="quantity-control">
                     <button id="minusBtn" type="button">−</button>
@@ -121,7 +136,7 @@
 
                 <div class="order-total">
                     <span>Итого</span>
-                    <strong id="totalPrice">1 190 ₸</strong>
+                    <strong id="totalPrice">1 700 ₸</strong>
                 </div>
 
                 <button id="orderBtn" class="order-button">
