@@ -4,36 +4,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const products = {
         wave: {
-            name: "Wave",
-            description: "Стакан с волнистым краем",
-            prices: {
-                without: 1190,
-                with: 1700
-            },
-            image: "assets/images/waves.jpg",
-            available: true
+        name: "Wave",
+        description: "Стакан с волнистым краем",
+        size: "Ø 5,5 × 3,7 см",
+        prices: {
+            without: 1190,
+            with: 1700
+        },
+        image: "assets/images/waves.jpg",
+        available: true
         },
 
         fluted: {
-            name: "Fluted",
-            description: "Рифлёный стакан",
-            prices: {
-                without: 1050,
-                with: 1500
-            },
-            image: "assets/images/fluted.jpg",
-            available: false
+        name: "Fluted",
+        description: "Рифлёный стакан",
+        size: "Ø 5,5 × 3,7 см",
+        prices: {
+            without: 1050,
+            with: 1500
+        },
+        image: "assets/images/fluted.jpg",
+        available: false
         },
 
         square: {
-            name: "Square",
-            description: "Квадратный стакан",
-            prices: {
-                without: 980,
-                with: 1400
-            },
-            image: "assets/images/square.jpg",
-            available: false
+        name: "Square",
+        description: "Квадратный стакан",
+        size: "Ø 5 × 3,5 см",
+        prices: {
+            without: 980,
+            with: 1400
+        },
+        image: "assets/images/square.jpg",
+        available: false
         }
     };
 
@@ -46,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!selectedImage) return;
 
-    const modelName = document.getElementById("modelName");
+    const modelSize = document.getElementById("modelSize");
     const modelDescription = document.getElementById("modelDescription");
     const stockStatus = document.getElementById("stockStatus");
     const unitPrice = document.getElementById("unitPrice");
@@ -92,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modelName.textContent = product.name;
         modelDescription.textContent = product.description;
+        modelSize.textContent = product.size;
 
         stockStatus.textContent = product.available
             ? "В наличии"

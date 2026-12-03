@@ -2278,3 +2278,102 @@ h1, h2 {
 .packaging-note[hidden] {
     display: none;
 }
+
+/* =========================
+   CANDLE SPECIFICATIONS
+========================= */
+
+.candle-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 18px 0;
+    margin: 15px 0;
+    border-top: 1px solid #ded6ca;
+    border-bottom: 1px solid #ded6ca;
+}
+
+.candle-spec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 7px;
+    padding: 0 8px;
+}
+
+.candle-spec:not(:last-child) {
+    border-right: 1px solid #ded6ca;
+}
+
+.candle-spec span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #968777;
+}
+
+.candle-spec strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #493b2e;
+}
+
+.mini-candle-note {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #968777;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 480px) {
+
+    .candle-spec {
+        padding: 0 4px;
+    }
+
+    .candle-spec strong {
+        font-size: 12px;
+    }
+
+    .candle-spec span {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+}
+
+.candle-spec svg {
+    width: 24px;
+    height: 24px;
+    color: #968777;
+    stroke-width: 1.5;
+    margin-bottom: 4px;
+}
+
+/* Fix catalog layout */
+
+.builder-details {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.builder-details .candle-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.builder-details .stock-status {
+    align-self: flex-start;
+    width: fit-content;
+}
+
+.builder-details select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.builder-details .order-button {
+    width: 100%;
+}
