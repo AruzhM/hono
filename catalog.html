@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллекция — HONŌ</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg?v=2">
+</head>
+<body>
+
+    <div class="announcement">
+        Свечи ручной работы · Казахстан
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="HONO">
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" class="active">Коллекция</a>
+            <a href="index.html#about">О бренде</a>
+            <a href="partners.html">Партнёрам</a>
+            <a href="scents.html">Ароматы</a>
+        </nav>
+
+        <a href="#constructor" class="header-button">
+            Выбрать свечу ↗
+        </a>
+        <button class="menu-toggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+            </button>
+    </header>
+
+    <main>
+
+        <section class="catalog-intro">
+            <span class="eyebrow">THE HONŌ COLLECTION</span>
+            <h1>Аромат вашего <em>настроения.</em></h1>
+            <p>Выберите форму, которая близка вам.</p>
+        </section>
+
+        <section class="candle-builder" id="constructor">
+
+            <div class="builder-gallery">
+
+                <img id="selectedImage"
+                     src="assets/images/waves.jpg"
+                     alt="Выбранная свеча">
+
+                <div class="model-options">
+
+                    <button class="model-option selected"
+                            data-model="wave">
+                        <img src="assets/images/waves.jpg" alt="Wave">
+                        <span>Wave</span>
+                    </button>
+
+                    <button class="model-option"
+                            data-model="fluted">
+                        <img src="assets/images/fluted.jpg" alt="Fluted">
+                        <span>Fluted</span>
+                    </button>
+
+                    <button class="model-option"
+                            data-model="square">
+                        <img src="assets/images/square.jpg" alt="Square">
+                        <span>Square</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="builder-details">
+
+                <span class="eyebrow">HANDCRAFTED CANDLE</span>
+
+                <h2 id="modelName">Wave</h2>
+
+                <p id="modelDescription">
+                    Стакан с волнистым краем
+                </p>
+
+                <span id="stockStatus" class="stock-status">
+                    В наличии
+                </span>
+
+                <div class="candle-price" id="unitPrice">
+                    1 190 ₸
+                </div>
+
+                <hr>
+
+                <label for="scentSelect">01 — Выберите аромат</label>
+
+                <select id="scentSelect">
+                    <option>Very Vanilla</option>
+                    <option>Coffee Shop</option>
+                    <option>Lavender</option>
+                    <option>Clean Cotton</option>
+                    <option>Rose Petals</option>
+                    <option>Smoked Oud</option>
+                </select>
+
+                <label>02 — Количество</label>
+
+                <div class="quantity-control">
+                    <button id="minusBtn" type="button">−</button>
+                    <span id="quantity">1</span>
+                    <button id="plusBtn" type="button">+</button>
+                </div>
+
+                <div class="order-total">
+                    <span>Итого</span>
+                    <strong id="totalPrice">1 190 ₸</strong>
+                </div>
+
+                <button id="orderBtn" class="order-button">
+                    Оформить заказ →
+                </button>
+
+                <p class="order-note">
+                    Наличие выбранного аромата уточняется.
+                </p>
+
+                <p id="orderMessage" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <section class="catalog-partners">
+            <span class="eyebrow">BUSINESS & PARTNERSHIPS</span>
+            <h2>Больше, чем просто свечи.</h2>
+            <p>Узнайте об условиях оптового сотрудничества с HONŌ.</p>
+            <a href="partners.html" class="button">
+                Стать партнёром →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="HONO">
+        </a>
+        <p>© 2026 HONO. Kazakhstan.</p>
+    </footer>
+
+    
+
+    <script src="scents.js"></script>
+    <script src="script.js?v=2"></script>
+    <script src="menu.js"></script>
+
+</body>
+</html>
