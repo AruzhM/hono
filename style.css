@@ -2265,3 +2265,16 @@ h1, h2 {
     font-size: 14px;
     line-height: 1.6;
 }
+
+/* Retail packaging */
+
+.packaging-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #968777;
+    margin: 0;
+}
+
+.packaging-note[hidden] {
+    display: none;
+}
