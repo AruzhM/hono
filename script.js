@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
             without: 980,
             with: 1400
         },
-        image: "assets/images/square.jpg",
+        image: "assets/images/square.webp",
         available: false
         }
     };

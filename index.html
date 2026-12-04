@@ -8,7 +8,8 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    
    
      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
      <link rel="icon" type="image/svg+xml"
@@ -76,9 +77,10 @@
             </div>
 
             <div class="hero-image">
-            <img src="assets/images/hono-dark.webp"
-                alt="Ароматическая свеча HONO">
-        
+                <img src="assets/images/hono-dark.webp"
+                alt="Ароматическая свеча HONO"
+                loading="eager"
+                fetchpriority="high">
                 <span class="image-caption">
                     THE ART OF SLOW LIVING
                 </span>
@@ -105,7 +107,8 @@
         <article class="product-card">
             <div class="product-image">
                 <img src="assets/images/waves.webp"
-                     alt="Свеча с волнистым краем">
+                     alt="Свеча с волнистым краем"
+                     loading="lazy">
                 <span class="status available">В наличии</span>
             </div>
 
@@ -121,7 +124,8 @@
         <article class="product-card">
             <div class="product-image">
                 <img src="assets/images/fluted.webp"
-                     alt="Свеча в рифлёном стакане">
+                     alt="Свеча в рифлёном стакане"
+                     loading="lazy">
                 <span class="status">Скоро</span>
             </div>
 
@@ -136,8 +140,9 @@
 
         <article class="product-card">
             <div class="product-image">
-                <img src="assets/images/square.jpg"
-                     alt="Свеча в квадратном стакане">
+                <img src="assets/images/square.webp"
+                     alt="Свеча в квадратном стакане"
+                     loading="lazy">
                 <span class="status">Скоро</span>
             </div>
 
@@ -156,7 +161,8 @@
         <section class="about" id="about">
             <img src="assets/images/lifestyle.webp"
         alt="Атмосфера HONO"
-        class="about-image">
+        class="about-image" 
+        loading="lazy">
 
             <span class="eyebrow">OUR PHILOSOPHY</span>
 
@@ -179,7 +185,7 @@
 
     <footer class="footer">
        <a href="index.html" class="logo">
-    <img src="assets/images/logo.png" alt="HONO"> 
+    <img src="assets/images/logo.png" alt="HONO" loading="lazy"> 
 </a>
         <p>© 2026 HONO. Kazakhstan.</p>
     </footer> 
