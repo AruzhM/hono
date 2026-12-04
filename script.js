@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
             without: 1190,
             with: 1700
         },
-        image: "assets/images/waves.jpg",
+        image: "assets/images/waves.webp",
         available: true
         },
 
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
             without: 1050,
             with: 1500
         },
-        image: "assets/images/fluted.jpg",
+        image: "assets/images/fluted.webp",
         available: false
         },
 
